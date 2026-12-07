@@ -1058,3 +1058,72 @@ nav[data-toggle="toc"] {
     padding-top: 0.5rem;
   }
 }
+
+// News: scrollable list with a slim, theme-aware scroll bar
+
+.news .news-scroll {
+  --news-thumb: color-mix(in srgb, var(--global-text-color-light) 45%, transparent);
+  --news-thumb-hover: var(--global-theme-color);
+
+  max-height: 14.5rem; // about five items, with the next one peeking in
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  padding-right: 0.5rem;
+  border-radius: 0.5rem;
+
+  // Fade the last row out to hint at older news below; news.html removes it at the end.
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
+
+  &.at-end {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 2px;
+  }
+
+  table {
+    margin-bottom: 0;
+  }
+
+  // Firefox
+  scrollbar-width: thin;
+  scrollbar-color: var(--news-thumb) transparent;
+
+  &:hover {
+    scrollbar-color: var(--news-thumb-hover) transparent;
+  }
+
+  // Chrome, Edge, Safari
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--news-thumb);
+    border-radius: 999px;
+  }
+
+  &:hover::-webkit-scrollbar-thumb {
+    background-color: var(--news-thumb-hover);
+  }
+}
+
+// Research directions on the About page: keep the whole list beside the profile photo
+// so every bullet wraps at the same width.
+
+.research-list {
+  display: flow-root;
+
+  li + li {
+    margin-top: 0.5rem;
+  }
+}

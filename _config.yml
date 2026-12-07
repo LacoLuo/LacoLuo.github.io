@@ -168,8 +168,8 @@ collections:
 
 announcements:
   enabled: true
-  scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: 5 # leave blank to include all the news in the `_news` folder
+  scrollable: true # shows every news item in a scroll box when there are more than 5
+  limit: 5 # used only when scrollable is false; leave blank to include all the news in the `_news` folder
 
 latest_posts:
   enabled: false

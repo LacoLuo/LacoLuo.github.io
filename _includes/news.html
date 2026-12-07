@@ -1,10 +1,14 @@
           <div class="news">
             {% if site.news != blank -%}
             {%- assign news_size = site.news | size -%}
-            <div class="table-responsive" {% if include.limit and site.announcements.scrollable and news_size > 3 %}style="max-height: 60vw"{% endif %}>
+            {%- assign news_scroll = false -%}
+            {%- if include.limit and site.announcements.scrollable and news_size > 5 -%}
+              {%- assign news_scroll = true -%}
+            {%- endif -%}
+            <div class="table-responsive{% if news_scroll %} news-scroll{% endif %}"{% if news_scroll %} tabindex="0" aria-label="News, scroll for older items"{% endif %}>
               <table class="table table-sm table-borderless">
               {%- assign news = site.news | reverse -%}
-              {% if include.limit and site.announcements.limit %}
+              {% if include.limit and site.announcements.limit and news_scroll == false %}
               {% assign news_limit = site.announcements.limit %}
               {% else %}
               {% assign news_limit = news_size %}
@@ -23,6 +27,19 @@
               {%- endfor %}
               </table>
             </div>
+            {%- if news_scroll %}
+            <script>
+              // Fade the bottom edge only while there are more items below.
+              document.querySelectorAll(".news-scroll").forEach(function (box) {
+                function update() {
+                  box.classList.toggle("at-end", box.scrollTop + box.clientHeight >= box.scrollHeight - 2);
+                }
+                box.addEventListener("scroll", update, { passive: true });
+                window.addEventListener("resize", update);
+                update();
+              });
+            </script>
+            {%- endif %}
           {%- else -%}
             <p>No news so far...</p>
           {%- endif %}
